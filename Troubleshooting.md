@@ -37,35 +37,35 @@ These additional .lst files indicate the indexing script has successfully run at
 
 The next level of sub-directories are year based, e.g.
 
-`/var/spool/rtmarchive/ProdAMD1/2016
+`/var/spool/rtmarchive/ProdAMD1/2016`
 
-/var/spool/rtmarchive/ProdAMD1/2017`
+`/var/spool/rtmarchive/ProdAMD1/2017`
 
 In these year folders will be month folders, and the same index .lst files (clientips.lst, serverips.lst, serverports.lst, softwareservice.lst, timestamps.lst).
 
 Within each year folder, are month folders (by number), e.g.
 
-`/var/spool/rtmarchive/ProdAMD1/2017/01
+`/var/spool/rtmarchive/ProdAMD1/2017/01`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02`
+`/var/spool/rtmarchive/ProdAMD1/2017/02`
 
 In the month folders, there will potentially be day sub-directories (by number), and the same index .lst files.  Additionally if the archivemgmt script is running, day based archive files (tar.bz2) and hash checksum files to match (.tar.bz2.sha512). e.g.
 
-`/var/spool/rtmarchive/ProdAMD1/2017/02/01
+`/var/spool/rtmarchive/ProdAMD1/2017/02/01`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/02
+`/var/spool/rtmarchive/ProdAMD1/2017/02/02`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/03
+`/var/spool/rtmarchive/ProdAMD1/2017/02/03`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/04
+`/var/spool/rtmarchive/ProdAMD1/2017/02/04`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-01.tar.bz2
+`/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-01.tar.bz2`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-01.tar.bz2.sha512
+`/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-01.tar.bz2.sha512`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-02.tar.bz2
+`/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-02.tar.bz2`
 
-/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-02.tar.bz2.sha512`
+`/var/spool/rtmarchive/ProdAMD1/2017/02/ProbeAMD1-2017-02-02.tar.bz2.sha512`
 
 Day sub-directories will, depending if they've been archived or not yet, contain index .lst files, and raw data and configuration files downloaded from the AMD.
 
