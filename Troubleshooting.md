@@ -1,8 +1,18 @@
 Troubleshooting rtmarchive
 
-## No data in UI
+## Check logs for operation
 
-1. Check for data on disk
+Logs are found in `/var/log/rtmarchive`
+
+`rtmarchive.log` details collection activities, check here first.
+
+`archivemgmt.log` details the nightly archival activities, data won't appear in the UI unless this task has run properly
+
+`archivemgmtindex.log` details indexing activities, search won't work unless this task has run properly.
+
+
+
+## Check for data on disk
 
 Check for AMD named directories and a date based sub-directory structure containing data files in `/var/spool/rtmarchive`
 
@@ -72,15 +82,25 @@ Day sub-directories will, depending if they've been archived or not yet, contain
 If the five index .lst files are missing the archivemgmtindex script is not running.
 
 
+## Folder permissions
 
-2. Check logs for operation
+If no logs or data files are being created but you're sure the cron jobs are running, it may be a directory permissions problem.
 
-Logs are found in `/var/log/rtmarchive`
+rtmarchive user and group needs Read/Write/eXecute permissions on the following directories in order to operate.
 
-`rtmarchive.log` details collection activities, check here first.
+`/var/spool/rtmarchive`
 
-`archivemgmt.log` details the nightly archival activities, data won't appear in the UI unless this task has run properly
+`/var/log/rtmarchive`
 
-`archivemgmtindex.log` details indexing activities, search won't work unless this task has run properly.
+This can be accomplished with the following commands:
+
+`sudo chown rtmarchive:rtmarchive /var/spool/rtmarchive`
+
+`sudo chown rtmarchive:rtmarchive /var/log/rtmarchive`
+
+`sudo chmod 775 /var/spool/rtmarchive`
+
+`sudo chmod 755 /var/log/rtmarchive`
+
 
 
