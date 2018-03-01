@@ -1,0 +1,1 @@
+![archiveamd.sh Script Functional Diagram](https://raw.githubusercontent.com/cvidler/rtmarchive/master/docoimgs/archiveamd.svg)
