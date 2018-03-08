@@ -11,3 +11,9 @@
 
 ## Script - spaceman.sh
 [[https://github.com/cvidler/rtmarchive/blob/master/docoimgs/spaceman.svg]]
+
+## Scheduling - crontab
+[[https://github.com/cvidler/rtmarchive/blob/master/docoimgs/scheduling.svg]]
+
+## Web UI
+[[https://github.com/cvidler/rtmarchive/blob/master/docoimgs/webui.svg]]
