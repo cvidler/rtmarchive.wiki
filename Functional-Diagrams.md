@@ -1,7 +1,7 @@
 # Functional Diagrams
 
 ## Script - rtmarchive.sh
-[[https://github.com/cvidler/rtmarchive/blob/master/docoimgs/rtmarchive.svg]]
+[[[https://github.com/cvidler/rtmarchive/blob/master/docoimgs/rtmarchive.svg]]](https://github.com/cvidler/rtmarchive/blob/master/docoimgs/rtmarchive.svg)
 
 ## Script - archiveamd.sh
 [[https://github.com/cvidler/rtmarchive/blob/master/docoimgs/archiveamd.svg]]
