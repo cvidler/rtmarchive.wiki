@@ -10,6 +10,7 @@ Logs are found in `/var/log/rtmarchive`
 
 `archivemgmtindex.log` details indexing activities, search won't work unless this task has run properly.
 
+See [Log Analysis](Log-Analysis) for more detail about the log file formats.
 
 
 ## Check for data on disk
