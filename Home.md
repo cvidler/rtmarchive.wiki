@@ -121,6 +121,9 @@ Welcome to the rtmarchive documentation/wiki!
 
 [Log Analysis](Log-Analysis)
 
+[Storage Management](Storage-Management)
+
+[Recovery Procedure TBD](Recovery-Procedure)
 
 
 ## Technical Documentation
