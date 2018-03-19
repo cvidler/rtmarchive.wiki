@@ -123,7 +123,7 @@ Welcome to the rtmarchive documentation/wiki!
 
 [Storage Management](Storage-Management)
 
-[Recovery Procedure TBD](Recovery-Procedure)
+[Recovery Procedure](Recovery-Procedure)
 
 
 ## Technical Documentation
