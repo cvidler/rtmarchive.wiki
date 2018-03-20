@@ -42,7 +42,7 @@ All the archive AMDs are run by the archive server, so the same IP address will 
 The RUM Console and CAS won't let you add two AMDs with the same IP address and port, so the archive server will give you a different port for each one.
 - Logon
 - Password  
-A random logon/user name and password will be created for each archive AMD, this is used by the archive server to ensure the right data set is used when the CAS queries the archive server. 
+A random logon/user name and password will be created for each archive AMD and uniquely identifies the data set, this is used by the archive server to ensure the correct data set is used when the CAS queries the archive server. 
 
 [[img/recovery_amd_details.png]]
 
