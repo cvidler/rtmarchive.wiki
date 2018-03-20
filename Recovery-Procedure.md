@@ -58,7 +58,7 @@ Once your archive AMDs have been created, you need to add them to the CAS so the
 
 Pause all processing on the CAS so you have time to add all the archive AMDs.  This prevents the CAS starting processing and moving the data time stamp and preventing data from other archive AMDs being processed.
 
-Use the command console and enter the command `DATA PROCESSING CONTROL` in the window that displays, click the Stop Processing button.  The CAS will now not process any data until told to start again.
+Use the command console and enter the command `DATA PROCESSING CONTROL` in the window that displays, click the `Stop Processing` button.  The CAS will now not process any data until told to start again. The upper limit will be set to 1/1/1970 00:00:00 UTC, this prevents any data being processed, any data will be newer than that.
 
 [[img/stop_processing.png]]
 
@@ -100,6 +100,36 @@ Repeat the above steps for each archive AMD.
 ### 3.3 Re-enable processing on the CAS
 
 Once all the archive AMDs have been added, you can allow the CAS to start processing the data.
+
+Using the DATA PROCESSING CONTROL functionality, you can tell the CAS to only process a subset of the recovered data, e.g. if you are only interested in a partial day (a few hours), you can tell the CAS where to start process (set the lower limit, see 3.3.1) and where to stop processing (upper limit, see 3.3.2), or just enable processing and do all the data in the archive AMDs data set (see 3.3.3). 
+
+#### 3.3.1 Set processing lower limit
+
+**Optional**  
+Due to the UTC time used by DC RUM and the archive server, you may have many hours of data before the day you want to start recovery of. You can save processing time by skipping this unwanted data. On the DATA PROCESSING CONTROL window find the time stamp of the period you want to start processing from and click the `Skip to` link next to it, this will tell the CAS to start processing from this interval, all preceding intervals will be discarded.
+
+**Note:** The time stamps displayed here are converted to your browsers time.
+
+[[img/lower_limit.png]]
+
+Once selected, the intervals prior are greyed out (will not be processed once processing is started). Note the time stamp for the lower limit interval is displayed in the header.
+
+[[img/lower_limit_set.png]]
+
+#### 3.3.2 Set upper limit
+
+**Optional**  
+You may also have data after the recovery time you want, this can be limited by clicking on the time stamp itself, this will prevent the CAS processing any further than this new upper limit.
+
+Using the command console, run the command `DATA PROCESSING CONTROL`, then find and click the time stamp where you want the CAS to stop processing.
+
+[[img/upper_limit.png]]
+
+**Note:** Setting the upper limit will allow the CAS to start processing immediately. Set the lower limit first if you want to use a lower limit. You will be unable to recover any older intervals once processing is started.
+
+[[img/upper_limit_set.png]]
+
+#### 3.3.3 Start processing
 
 Using the command console, run the command `DATA PROCESSING CONTROL`, and click the `Unset upper limit` button, the CAS will now start processing the available data from the archive AMDs.
 
