@@ -24,25 +24,25 @@ Connect to the archive server's web interface (e.g. http://archiveserver/ or htt
 
 Navigate the AMD list, click the AMD you want, then navigate to the date you want to recover, clicking on the year, month, and day.
 
-Once a day is selected, click the `Add to dataset` link to start creating a recovery data set, or add to the one in progress.
+Once a day is selected, click the `Add to dataset` link to start creating a archive data set, or add to the one in progress.
 
 [[img/add_to_dataset.png]]
 
 ### 2.2 Create the data set
 
-Once you have all the days you want to recover added to the list, click the `Add to archive AMD` link.  This will take some time, as in the background the archive server will find, and extract the archive files you've selected to a temporary location, and configure the web server to be a recovery AMD (to present the data to a CAS).
+Once you have all the days you want to recover added to the list, click the `Add to archive AMD` link.  This will take some time, as in the background the archive server will find, and extract the archive files you've selected to a temporary location, and configure the web server to be a archive AMD (to present the data to a CAS).
 
 [[img/create_recovery_amd.png]]
 
-Once complete the archive server will display the details required for you to add this recovery AMD to the CAS.  You'll need to know:
+Once complete the archive server will display the details required for you to add this archive AMD to the CAS.  You'll need to know:
 
 - Archive server IP address  
-All the recovery AMDs are run by the archive server, so the same IP address will be used.
+All the archive AMDs are run by the archive server, so the same IP address will be used.
 - Port  
 The RUM Console and CAS won't let you add two AMDs with the same IP address and port, so the archive server will give you a different port for each one.
 - Logon
 - Password  
-A random logon/user name and password will be created for each recovery AMD, this is used by the archive server to ensure the right data set is used when the CAS queries the archive server. 
+A random logon/user name and password will be created for each archive AMD, this is used by the archive server to ensure the right data set is used when the CAS queries the archive server. 
 
 [[img/recovery_amd_details.png]]
 
@@ -50,23 +50,82 @@ A random logon/user name and password will be created for each recovery AMD, thi
 
 If you need to recover more than one AMD of data, repeat the above steps to build a data set for each AMD.
 
-## 3. Configure recovery AMD in CAS
+## 3. Configure archive AMD in CAS
 
-Once your recovery AMDs have been created, you need to add them to the CAS so the data can be processed.
+Once your archive AMDs have been created, you need to add them to the CAS so the data can be processed.
 
 ### 3.1 Pause processing on the CAS.
 
-Pause all processing on the CAS so you have time to add all the recovery AMDs.  This prevents the CAS starting processing and moving the data time stamp and preventing data from other recovery AMDs being processed.
+Pause all processing on the CAS so you have time to add all the archive AMDs.  This prevents the CAS starting processing and moving the data time stamp and preventing data from other archive AMDs being processed.
 
 Use the command console and enter the command `DATA PROCESSING CONTROL` in the window that displays, click the Stop Processing button.  The CAS will now not process any data until told to start again.
 
 [[img/stop_processing.png]]
 
-### 3.2 Add recovery AMDs
+### 3.2 Add archive AMDs
+
+The archive AMDs can be added to a CAS in two ways, using RUM Console as per usual procedure, or directly to the CAS.  The direct option has some benefits.
+
+- Keeping the archive AMDs out of the RUM Console prevents any accidents adding an archive AMD to the wrong CAS (e.g. a production CAS), 
+- Prevents the RUM Console connecting to and alerting on the archive AMDs (they don't provide all the same functionality as a real AMD so the RUM Console will complain about the lack of configuration and status functionality).
+- reduces change control requirements, as the RUM Console is not affected.
+
+It is however a more manual process.
+
+#### 3.2.1 RUM Console
+
+Use the normal procedure to add an AMD to the RUM Console, using the details from the archive server.
+
+Then use the RUM Console CAS configuration page to assign the archive AMDs to the CAS, and publish the change.
+
+#### 3.2.2 CAS Direct
+
+Using the command console, run the command `PROBE SHOW ALL`, the window displayed will show any existing probes, remove them using the `remove` link next to each one.
+
+[[img/remove_probe.png]]
+
+Use the `Add probe` button to add each archive AMD.
+
+[[img/add_probe.png]]
+
+Enter the details for the archive AMD from the archive server.
+
+[[img/probe_details.png]]
+
+Click the `Execute` button to add the archive AMD to the CAS.
+
+Repeat the above steps for each archive AMD.
 
 
+### 3.3 Re-enable processing on the CAS
 
+Once all the archive AMDs have been added, you can allow the CAS to start processing the data.
 
+Using the command console, run the command `DATA PROCESSING CONTROL`, and click the `Unset upper limit` button, the CAS will now start processing the available data from the archive AMDs.
 
+[[img/unset_upper_limit.png]]
 
+The CAS will take some period of time to process the available data, this depends on a number of factors including, the amount of archive data to process (number of AMDs and days selected), and the processing performance of the CAS (CPU/memory/database performance). The progress can be monitored with the usual CAS processing and performance reporting. 
+
+## 4. Post-processing
+
+Once the CAS has processed all the data from the archive AMDs, the data will be available for analysis and export as per usual CAS functionality.
+
+The current data time stamp on the CAS will not change as long as no newer data is made available to it via other archive AMDs with newer data, or real AMDs.  So the data will stay 'as-is' forever.
+
+If new data is made available the CAS will continue processing and the recovered archive data may then be aggregated and aged out of the database by the CAS.
+
+You may want to stop processing (as above) to ensure the data can not be aggregated or aged out.
+
+## 5. Clean up
+
+### 5.1 CAS
+
+Without new data to process the CAS will remain unchanged.  You can elect to clear the database on it, and use it for another archive recovery, or shut down/destroy it when it is no longer needed.
+
+### 5.2 Archive Server
+
+The temporary space used by the archive AMDs can take a lot of storage space (this is detailed next to each archive AMD in the web user interface), when no longer needed, you can free up the space by clicking the `Remove dataset from recovery AMD` link, this will remove the configuration from the web server, and and delete the temporary data - the archived data is not altered.
+
+[[img/remove_dataset.png]]
 
