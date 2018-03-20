@@ -115,7 +115,7 @@ The current data time stamp on the CAS will not change as long as no newer data 
 
 If new data is made available the CAS will continue processing and the recovered archive data may then be aggregated and aged out of the database by the CAS if newer data is ever made available to the CAS.
 
-You may want to stop processing (as above) to ensure the data can not be aggregated or aged out.
+You may want to pause processing (see 3.1 above) to ensure the data can not be aggregated or aged out.
 
 ## 5. Clean up
 
