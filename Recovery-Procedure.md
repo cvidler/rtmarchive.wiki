@@ -113,7 +113,7 @@ Once the CAS has processed all the data from the archive AMDs, the data will be 
 
 The current data time stamp on the CAS will not change as long as no newer data is made available to it via other archive AMDs with newer data, or real AMDs.  So the data will stay 'as-is' forever.
 
-If new data is made available the CAS will continue processing and the recovered archive data may then be aggregated and aged out of the database by the CAS.
+If new data is made available the CAS will continue processing and the recovered archive data may then be aggregated and aged out of the database by the CAS if newer data is ever made available to the CAS.
 
 You may want to stop processing (as above) to ensure the data can not be aggregated or aged out.
 
